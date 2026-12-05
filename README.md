@@ -60,7 +60,7 @@ Add the dependency to your workspace:
 {
     "source": "https://github.com/NilsSve/Library-RDCFlexTron.git",
     "sws": "RDC-FlexTron-Library.sws",
-    "version": "<commit>"
+    "version": "0.9.39"
 }
 ```
 
