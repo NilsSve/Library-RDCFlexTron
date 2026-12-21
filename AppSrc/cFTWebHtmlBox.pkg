@@ -73,9 +73,27 @@ Class cFTWebHtmlBox is a cWebHtmlBox
 
         Set piColumnIndex to 0
         Set pbServerOnClick to True
+
+        /* THE COPY MENU (0.9.42). True: the box's text can be selected, the selection shows, and a right-click
+           opens a menu with Copy and Select all; Ctrl+A after a click in the box selects its text alone. The page
+           does it all (ftcontrols.js, ftcontrols.css), on the class ftcopy that End_Construct_Object adds to
+           psCSSClass - WebView2's own menu is off in a FlexTron host. For a box of text to read and copy from,
+           as a read-only cTextEdit; a box of clickable rows leaves it False. */
+        Property Boolean pbCopyMenu False
+
         // The design-time dump: remembered now, written by FTDesignDumpAll once every object is built.
         If (gbFTDesignDump) ;
             Move Self to gahoFTDesignBoxes[-1]
+    End_Procedure
+
+    // pbCopyMenu: the class ftcopy on the box, which the page's copy menu looks for (ftcontrols.js)
+    Procedure End_Construct_Object
+        String sClass
+        Forward Send End_Construct_Object
+        If (pbCopyMenu(Self)) Begin
+            Get psCSSClass to sClass
+            Set psCSSClass to (Trim(sClass + " ftcopy"))
+        End
     End_Procedure
 
     Function DEO_Object Returns Boolean

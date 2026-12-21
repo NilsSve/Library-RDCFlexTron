@@ -901,3 +901,48 @@ body.df-Light .WebControl.WebList.ftlist .WebList_BodyWrp {
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='18%25' y='4' width='64%25' height='16' rx='4'/%3E%3C/svg%3E") 0 0 / calc(100% / 7) 24px repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='18%25' y='4' width='64%25' height='16' rx='4'/%3E%3C/svg%3E") 0 0 / calc(100% / 7) 24px repeat;
 }
+
+/* THE COPY MENU (cFTWebHtmlBox's pbCopyMenu, 0.9.42; ftcontrols.js draws it). In a box with the class ftcopy the text
+   can be selected, and the selection shows - in Windows' highlight colours, over the Material theme's rule that hides
+   a selection everywhere but in an input. The menu takes Windows' menu colours, as a cTextEdit's menu does. */
+.ftcopy, .ftcopy * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+.ftcopy::selection, .ftcopy ::selection {
+    color: HighlightText;
+    background: Highlight;
+}
+.ftcopymenu {
+    position: fixed;
+    z-index: 100000;
+    min-width: 160px;
+    padding: 3px 0;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: MenuText;
+    background: Menu;
+    border: 1px solid ButtonShadow;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.ftcopymenu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 12px 4px 24px;
+}
+.ftcopymenu-item:hover {
+    color: HighlightText;
+    background: Highlight;
+}
+.ftcopymenu-keys {
+    opacity: 0.7;
+}
+.ftcopymenu-item.ftcopymenu-off,
+.ftcopymenu-item.ftcopymenu-off:hover {
+    color: GrayText;
+    background: transparent;
+}

@@ -192,4 +192,118 @@
             rdcft.ftcalSelect(oCell.getAttribute("data-d"), oCell);
         }
     });
+
+    /* THE COPY MENU (cFTWebHtmlBox's pbCopyMenu, 0.9.42). The FlexTron host turns WebView2's own right-click menu
+       off (pbAreDefaultContextMenusEnabled), so text in an HTML box could be selected but not copied with the
+       mouse. Inside an element with the class ftcopy a right-click opens a small menu of the page's own - Copy,
+       for the selection, and Select all, for the box's text - in Windows' menu colours, as a cTextEdit's menu.
+       Ctrl+A after a click in such a box selects its text alone, not the whole page. ftcontrols.css makes the
+       selection show there: the Material theme hides it everywhere but in an input. */
+    var oFTCopyMenu = null;
+    var oFTCopyArea = null;
+
+    function ftCopyArea(oNode) {
+        if (oNode && oNode.nodeType !== 1) {
+            oNode = oNode.parentElement;
+        }
+        return oNode && oNode.closest ? oNode.closest(".ftcopy") : null;
+    }
+
+    // The selection, when it lies in oArea and is not empty
+    function ftCopyHasSelection(oArea) {
+        var oSel = window.getSelection();
+        return !!(oSel && oSel.rangeCount > 0 && !oSel.isCollapsed && oArea.contains(oSel.anchorNode) && oArea.contains(oSel.focusNode));
+    }
+
+    function ftCopySelectAll(oArea) {
+        var oRange = document.createRange();
+        var oSel = window.getSelection();
+        oRange.selectNodeContents(oArea);
+        oSel.removeAllRanges();
+        oSel.addRange(oRange);
+    }
+
+    function ftCopyHideMenu() {
+        if (oFTCopyMenu) {
+            oFTCopyMenu.remove();
+            oFTCopyMenu = null;
+        }
+    }
+
+    function ftCopyMenuItem(sCaption, sKeys, bEnabled, fAction) {
+        var oItem = document.createElement("div");
+        var oKeys = document.createElement("span");
+        oItem.className = "ftcopymenu-item" + (bEnabled ? "" : " ftcopymenu-off");
+        oItem.textContent = sCaption;
+        oKeys.className = "ftcopymenu-keys";
+        oKeys.textContent = sKeys;
+        oItem.appendChild(oKeys);
+        // the selection stays: a press on the menu takes no focus and starts no new selection
+        oItem.addEventListener("mousedown", function (oEvent) { oEvent.preventDefault(); });
+        oItem.addEventListener("click", function () {
+            if (bEnabled) {
+                fAction();
+            }
+            ftCopyHideMenu();
+        });
+        return oItem;
+    }
+
+    function ftCopyShowMenu(oArea, iX, iY) {
+        var bSelected = ftCopyHasSelection(oArea);
+        var oRect;
+        ftCopyHideMenu();
+        oFTCopyMenu = document.createElement("div");
+        oFTCopyMenu.className = "ftcopymenu";
+        oFTCopyMenu.appendChild(ftCopyMenuItem("Copy", "Ctrl+C", bSelected, function () {
+            document.execCommand("copy");
+        }));
+        oFTCopyMenu.appendChild(ftCopyMenuItem("Select all", "Ctrl+A", true, function () {
+            ftCopySelectAll(oArea);
+        }));
+        oFTCopyMenu.addEventListener("contextmenu", function (oEvent) { oEvent.preventDefault(); });
+        document.body.appendChild(oFTCopyMenu);
+        // where the mouse is, kept inside the window
+        oRect = oFTCopyMenu.getBoundingClientRect();
+        oFTCopyMenu.style.left = Math.max(0, Math.min(iX, window.innerWidth - oRect.width - 2)) + "px";
+        oFTCopyMenu.style.top = Math.max(0, Math.min(iY, window.innerHeight - oRect.height - 2)) + "px";
+    }
+
+    document.addEventListener("contextmenu", function (oEvent) {
+        var oArea = ftCopyArea(oEvent.target);
+        if (!oArea) {
+            ftCopyHideMenu();
+            return;
+        }
+        oEvent.preventDefault();
+        oFTCopyArea = oArea;
+        ftCopyShowMenu(oArea, oEvent.clientX, oEvent.clientY);
+    }, true);
+
+    document.addEventListener("mousedown", function (oEvent) {
+        if (oFTCopyMenu && oFTCopyMenu.contains(oEvent.target)) {
+            return;
+        }
+        ftCopyHideMenu();
+        oFTCopyArea = ftCopyArea(oEvent.target);
+    }, true);
+
+    document.addEventListener("keydown", function (oEvent) {
+        var oActive = document.activeElement;
+        if (oEvent.key === "Escape") {
+            ftCopyHideMenu();
+            return;
+        }
+        // Ctrl+A in the box last clicked in - not while an input has the focus, where it selects that input's text
+        if (oEvent.ctrlKey && !oEvent.altKey && (oEvent.key === "a" || oEvent.key === "A") && oFTCopyArea && document.contains(oFTCopyArea) &&
+                !(oActive && (oActive.tagName === "INPUT" || oActive.tagName === "TEXTAREA" || oActive.isContentEditable))) {
+            oEvent.preventDefault();
+            ftCopyHideMenu();
+            ftCopySelectAll(oFTCopyArea);
+        }
+    }, true);
+
+    window.addEventListener("blur", ftCopyHideMenu);
+    window.addEventListener("resize", ftCopyHideMenu);
+    document.addEventListener("scroll", ftCopyHideMenu, true);
 }());

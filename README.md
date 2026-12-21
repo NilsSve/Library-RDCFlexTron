@@ -250,6 +250,25 @@ web framework itself knows only a web prompt list (`Field_WebPrompt_Object`); wi
   unchanged. An older `dbList` lookup is not driven.
 - A web prompt list (`Field_WebPrompt_Object`, `phoPrompt`) stays the framework's own.
 
+## Copying text from an HTML box
+
+A FlexTron host turns WebView2's own right-click menu off, and the Material theme hides a text selection everywhere but
+in an input. For a `cFTWebHtmlBox` that shows text to read and copy from, as a read-only `cTextEdit` would:
+
+```
+Object oReport_htm is a cFTWebHtmlBox
+    Set pbCopyMenu to True
+End_Object
+```
+
+- **The selection shows**, in Windows' highlight colours, and the box's text can be selected with the mouse.
+- **A right-click** opens a menu with **Copy** (the selection; greyed when nothing in the box is selected) and
+  **Select all**, in Windows' menu colours. Escape, a click elsewhere or a scroll closes it.
+- **Ctrl+A** after a click in the box selects the box's text alone, not the whole page; Ctrl+C copies.
+
+The page does it all (`ftcontrols.js`, `ftcontrols.css`), on the class `ftcopy` that the box adds to its `psCSSClass`.
+Markup can put that class on any element of its own, too. A box of clickable rows leaves `pbCopyMenu` False.
+
 ## Changing the library's glyphs
 
 `AppHtml/RDCFlexTron/ftglyphs.css` is generated from `AppSrc/FTDashIcons.pkg`. After adding or changing a
