@@ -60,14 +60,19 @@ Add the dependency to your workspace:
 {
     "source": "https://github.com/NilsSve/Library-RDCFlexTron.git",
     "sws": "RDC-FlexTron-Library.sws",
-    "version": "0.9.39"
+    "version": "0.9.43"
 }
 ```
 
-It brings in RDCToolsLib 1.0.2 or later (`^1.0.2`, matched against RDCToolsLib's version tags),
+It brings in RDCToolsLib 1.0.24 or later (`^1.0.24`, matched against RDCToolsLib's version tags),
 `DataFlex-dev/Web UI FlexTron` 1.0.52 or later (`^1.0.52`) and the RDC-DFAbout-Library 1.0.3 or later
 (`^1.0.3`, the About dialog's facts); for all three, any later 1.x will do. Add a Web UI theme package
 (for example `DataFlex-dev/Web UI Material Theme`) for the web controls themselves.
+
+From 0.9.43 on it names RDCToolsLib by its new package file, `RDC-Tools-Library.sws` (RDCToolsLib 1.0.24 and later;
+until 1.0.23 the file was `RDC-Windows-Sub-Classes-Library.sws`). A workspace that names RDCToolsLib itself uses the
+new name too, and so does DUF in it (1.0.15 or later): to df-cli the two names are two different packages. A
+workspace that stays on 0.9.42 or older lists RDCToolsLib `1.0.23` by its exact version above this package.
 
 If your workspace pins its own Web UI FlexTron, RDCToolsLib or DFAbout version, list it BEFORE this package.
 df-cli 1.0.0 settles the requirements in list order: whichever comes first installs its version, and a
