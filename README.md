@@ -200,7 +200,8 @@ the box blank. Demo-RDCFlexTron's "Designer mockups" button shows them all.
 Put SVG files in `AppHtml\FTGlyphs`. A file's name is its glyph's name - `invoice.svg` is `"invoice"` - in lower
 case, and only letters, digits, `-` and `_`. From then on it is a glyph like the library's: `DashIcon("invoice")`,
 `psGlyph "invoice"`, `psTitleIcon "invoice"`, the class `ftg-invoice` in a `psCSSClass`, and a name in
-`FTGlyphNames`. A glyph of yours with a library glyph's name replaces that glyph.
+`FTGlyphNames`. In HTML of your own, `<span class="ftglyph ftg-invoice"></span>` draws it, 15 px unless your CSS sizes
+the element - a library glyph too (0.9.44). A glyph of yours with a library glyph's name replaces that glyph.
 
 - **Colours.** A glyph drawn in one colour - `currentColor`, one fixed colour, or none at all (black) - is drawn
   in the text colour, so it follows the theme. One with two or more colours, or a gradient, keeps its own: a
@@ -267,8 +268,9 @@ End_Object
 ```
 
 - **The selection shows**, in Windows' highlight colours, and the box's text can be selected with the mouse.
-- **A right-click** opens a menu with **Copy** (the selection; greyed when nothing in the box is selected) and
-  **Select all**, in Windows' menu colours. Escape, a click elsewhere or a scroll closes it.
+- **A right-click** opens a menu with **Copy** (the selection; greyed when nothing in the box is selected), with its
+  glyph in front, and **Select all** - as a `cTextEdit`'s menu, in the theme's colours, light or dark (0.9.44).
+  Escape, a click elsewhere or a scroll closes it.
 - **Ctrl+A** after a click in the box selects the box's text alone, not the whole page; Ctrl+C copies.
 
 The page does it all (`ftcontrols.js`, `ftcontrols.css`), on the class `ftcopy` that the box adds to its `psCSSClass`.

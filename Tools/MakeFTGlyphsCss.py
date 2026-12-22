@@ -107,7 +107,8 @@ def css(glyphs):
    A button's glyph is drawn in front of its caption, 15 px, with the FT button's 6 px gap: "ftbtn ftg-exit",
    or psGlyph "exit", which cFTWebButton turns into the same class. A cFTHtmlPage's glyph is drawn in front
    of its title (the control's label), 26 px: "ftpage ftg-listcheck", or psTitleIcon. A menu item's glyph
-   (cFTWebMenuItem, psCSSClass "ftg-save") is drawn in front of its caption, 15 px. A class is the one thing of ours the
+   (cFTWebMenuItem, psCSSClass "ftg-save") is drawn in front of its caption, 15 px. In a page's own HTML an element
+   with the classes "ftglyph ftg-copy" is the glyph, 15 px unless the page sizes it (0.9.44). A class is the one thing of ours the
    Studio's Designer applies (it runs none of our code, but loads application.css, which imports this
    sheet), so the Designer shows the glyph as the running program does. One-colour glyphs are masks painted
    in the button's text colour, so they follow the theme; two-tone glyphs keep their own colours. */
@@ -136,11 +137,24 @@ def css(glyphs):
     padding: 0;
     background-color: currentColor;
 }
+.ftglyph {
+    display: inline-block;
+    flex: none;
+    width: 15px;
+    height: 15px;
+}
+.ftglyph[class*="ftg-"]::before {
+    content: "";
+    display: block;
+    width: 100%%;
+    height: 100%%;
+    background-color: currentColor;
+}
 """ % len(glyphs)
     rules = []
     for name, svg in glyphs:
         sel = ('.WebControl.WebButton.ftg-%s button::before, .WebControl.WebHtmlBox.ftg-%s > .WebCon_Inner > label::before, '
-               '.WebMenuItem.ftg-%s > div > span.WebItm_Icon::before' % (name, name, name))
+               '.WebMenuItem.ftg-%s > div > span.WebItm_Icon::before, .ftglyph.ftg-%s::before' % (name, name, name, name))
         if two_tone(svg):
             rules.append('%s { background: %s center / contain no-repeat; }' % (sel, data_uri(svg)))
         else:
@@ -150,8 +164,9 @@ def css(glyphs):
     text = head + '\n'.join(rules) + '\n'
     # a two-tone glyph paints an image, not the ink
     text += ''.join(('.WebControl.WebButton.ftg-%s button::before, .WebControl.WebHtmlBox.ftg-%s > .WebCon_Inner > '
-                     'label::before, .WebMenuItem.ftg-%s > div > span.WebItm_Icon::before { background-color: transparent; }\n')
-                    % (n, n, n)
+                     'label::before, .WebMenuItem.ftg-%s > div > span.WebItm_Icon::before, .ftglyph.ftg-%s::before '
+                     '{ background-color: transparent; }\n')
+                    % (n, n, n, n)
                     for n, s in glyphs if two_tone(s))
     return text
 

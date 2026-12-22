@@ -196,7 +196,8 @@
     /* THE COPY MENU (cFTWebHtmlBox's pbCopyMenu, 0.9.42). The FlexTron host turns WebView2's own right-click menu
        off (pbAreDefaultContextMenusEnabled), so text in an HTML box could be selected but not copied with the
        mouse. Inside an element with the class ftcopy a right-click opens a small menu of the page's own - Copy,
-       for the selection, and Select all, for the box's text - in Windows' menu colours, as a cTextEdit's menu.
+       for the selection, and Select all, for the box's text - as a cTextEdit's menu, in the theme's colours and with
+       Copy's glyph in front of it (0.9.44).
        Ctrl+A after a click in such a box selects its text alone, not the whole page. ftcontrols.css makes the
        selection show there: the Material theme hides it everywhere but in an input. */
     var oFTCopyMenu = null;
@@ -230,13 +231,20 @@
         }
     }
 
-    function ftCopyMenuItem(sCaption, sKeys, bEnabled, fAction) {
+    // sGlyph: an ftglyphs.css name, or "" for an item without a glyph (its place is kept, so the captions line up)
+    function ftCopyMenuItem(sGlyph, sCaption, sKeys, bEnabled, fAction) {
         var oItem = document.createElement("div");
+        var oIcon = document.createElement("span");
+        var oText = document.createElement("span");
         var oKeys = document.createElement("span");
         oItem.className = "ftcopymenu-item" + (bEnabled ? "" : " ftcopymenu-off");
-        oItem.textContent = sCaption;
+        oIcon.className = "ftcopymenu-icon ftglyph" + (sGlyph ? " ftg-" + sGlyph : "");
+        oText.className = "ftcopymenu-text";
+        oText.textContent = sCaption;
         oKeys.className = "ftcopymenu-keys";
         oKeys.textContent = sKeys;
+        oItem.appendChild(oIcon);
+        oItem.appendChild(oText);
         oItem.appendChild(oKeys);
         // the selection stays: a press on the menu takes no focus and starts no new selection
         oItem.addEventListener("mousedown", function (oEvent) { oEvent.preventDefault(); });
@@ -255,10 +263,10 @@
         ftCopyHideMenu();
         oFTCopyMenu = document.createElement("div");
         oFTCopyMenu.className = "ftcopymenu";
-        oFTCopyMenu.appendChild(ftCopyMenuItem("Copy", "Ctrl+C", bSelected, function () {
+        oFTCopyMenu.appendChild(ftCopyMenuItem("copy", "Copy", "Ctrl+C", bSelected, function () {
             document.execCommand("copy");
         }));
-        oFTCopyMenu.appendChild(ftCopyMenuItem("Select all", "Ctrl+A", true, function () {
+        oFTCopyMenu.appendChild(ftCopyMenuItem("", "Select all", "Ctrl+A", true, function () {
             ftCopySelectAll(oArea);
         }));
         oFTCopyMenu.addEventListener("contextmenu", function (oEvent) { oEvent.preventDefault(); });

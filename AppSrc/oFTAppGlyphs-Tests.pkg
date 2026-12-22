@@ -93,4 +93,17 @@ Object oFTAppGlyphs_Tests is a cTestFixture
         Send AssertSAreEqual '<svg><path fill="currentColor"/><path style="stroke: currentColor"/></svg>' sSvg "An attribute and a style."
     End_Procedure
 
+    // An application's glyph is drawn by "ftglyph ftg-<name>" in a page's own HTML too, as the library's are (0.9.44)
+    { Published=True }
+    Procedure Test_FTAppGlyphRule_Draws_An_Ftglyph_Element
+        String sRule sSelectors
+
+        Move (FTAppGlyphRule("logo", "<svg/>", True)) to sRule
+        Move (Left(sRule, (Pos("{", sRule) - 1))) to sSelectors
+        Send Assert (Pos(".ftglyph.ftg-logo::before", sSelectors) > 0) "A one-colour glyph."
+        Move (FTAppGlyphRule("logo", "<svg/>", False)) to sRule
+        Move (Left(sRule, (Pos("{", sRule) - 1))) to sSelectors
+        Send Assert (Pos(".ftglyph.ftg-logo::before", sSelectors) > 0) "A glyph in its own colours."
+    End_Procedure
+
 End_Object

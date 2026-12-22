@@ -904,7 +904,9 @@ body.df-Light .WebControl.WebList.ftlist .WebList_BodyWrp {
 
 /* THE COPY MENU (cFTWebHtmlBox's pbCopyMenu, 0.9.42; ftcontrols.js draws it). In a box with the class ftcopy the text
    can be selected, and the selection shows - in Windows' highlight colours, over the Material theme's rule that hides
-   a selection everywhere but in an input. The menu takes Windows' menu colours, as a cTextEdit's menu does. */
+   a selection everywhere but in an input. The menu is drawn in the theme's colours (palette.css), light or dark, as a
+   cTextEdit's menu follows the CodeJock theme, with the system's menu colours where no palette is loaded; Copy has its
+   glyph (ftglyphs.css), as a cTextEdit's Copy has its icon (0.9.44). */
 .ftcopy, .ftcopy * {
     -webkit-user-select: text;
     user-select: text;
@@ -920,9 +922,9 @@ body.df-Light .WebControl.WebList.ftlist .WebList_BodyWrp {
     padding: 3px 0;
     font-family: "Segoe UI", sans-serif;
     font-size: 12px;
-    color: MenuText;
-    background: Menu;
-    border: 1px solid ButtonShadow;
+    color: var(--dfr-ink, MenuText);
+    background: var(--dfr-bg-card-hi, Menu);
+    border: 1px solid var(--dfr-line-strong, ButtonShadow);
     box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
     cursor: default;
     -webkit-user-select: none;
@@ -930,19 +932,28 @@ body.df-Light .WebControl.WebList.ftlist .WebList_BodyWrp {
 }
 .ftcopymenu-item {
     display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 4px 12px 4px 24px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 6px;
 }
 .ftcopymenu-item:hover {
-    color: HighlightText;
-    background: Highlight;
+    color: var(--dfr-ink, HighlightText);
+    background: var(--dfr-row-sel-bg, Highlight);
+}
+.ftcopymenu-icon {
+    width: 16px;
+    height: 16px;
+}
+.ftcopymenu-text {
+    flex: 1;
 }
 .ftcopymenu-keys {
-    opacity: 0.7;
+    margin-left: 24px;
+    color: var(--dfr-ink-muted, inherit);
 }
 .ftcopymenu-item.ftcopymenu-off,
-.ftcopymenu-item.ftcopymenu-off:hover {
-    color: GrayText;
+.ftcopymenu-item.ftcopymenu-off:hover,
+.ftcopymenu-item.ftcopymenu-off .ftcopymenu-keys {
+    color: var(--dfr-ink-dim, GrayText);
     background: transparent;
 }
